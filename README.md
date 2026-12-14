@@ -47,7 +47,7 @@ On the real Nasdaq open at full speed, the busiest **1 ms** ran at 47,000 packet
 </details>
 
 <p align="center">
-  <img src="assets/career-traceroute.svg" width="100%" alt="traceroute of my career: 1 northeastern.edu, MS Telecom Networks and TA; 2 global-partners.wan, 890+ retail sites, 300+ incidents, 88% same-day; 3 cloudbridge.aws-azure, 4 IPsec/eBGP tunnels, 36.4 s DNS failover with Route 53 down; 4 fabricpilot.evpn, canary rollout and auto-rollback, 54 tests; 5 tradehunt.multicast, 18/18 blind diagnoses; 6 your team: cloud and network engineer roles">
+  <img src="assets/career-traceroute.svg" width="100%" alt="traceroute of my career: 1 northeastern.edu, MS Telecom Networks and TA; 2 global-partners.wan, 890+ retail sites, 300+ incidents, 88% same-day; 3 cloudbridge.aws-azure, 4 IPsec/eBGP tunnels, 36.4 s DNS failover with Route 53 down; 4 fabricpilot.evpn, canary rollout and auto-rollback, 54 tests; 5 tradehunt.multicast, 18/18 blind diagnoses; 6 edgelock.zero-trust, no VPN and no open ports, 0 of 14 fail-open, QUIC outage 176 s to 25 s; 7 your team: network, network security and cloud engineer roles">
 </p>
 
 ## 🚀 Projects
