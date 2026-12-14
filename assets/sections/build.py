@@ -122,6 +122,42 @@ def experience():
 
 
 # ---------- contact buttons ----------
+# ---------- how I work ----------
+def how():
+    W, H = 1280, 440
+    steps = [("01", "Build", "#38bdf8", ["Everything as code, from", "one source of truth"], "Terraform · NetBox", ["CloudBridge: AWS + Azure", "FabricPilot: Cisco + Juniper"]),
+             ("02", "Break", "#f87171", ["Inject the failures real", "networks actually see"], "14 faults", ["injected in EdgeLock;", "6 incidents in TradeHunt"]),
+             ("03", "Measure", "#facc15", ["Time what users feel,", "not what dashboards say"], "0.5 s probes", ["304 / 304 DNS lookups", "answered (CloudBridge)"]),
+             ("04", "Fix", "#4ade80", ["Turn the lesson", "into a tool"], "176 → 25 s", ["QUIC outage with my", "watchdog (EdgeLock)"]),
+             ("05", "Guard", "#fb923c", ["Catch the mistake", "before users do"], "≤ 2 s", ["to flag a bad Access", "policy (EdgeLock)"])]
+    b = [t(52, 50, "HOW I WORK", 14, "#7dd3fc", 700), t(52, 84, "The same loop on every project", 27, "#ffffff", 800),
+         t(W - 52, 50, "proof from my own repos", 12, "#64748b", 400, "end")]
+    cw, gap, x0, y0, ch = 224, 14, 52, 112, 252
+    for i, (num, name, c, desc, metric, cap) in enumerate(steps):
+        x = x0 + i * (cw + gap)
+        b.append(f'<rect x="{x}" y="{y0}" width="{cw}" height="{ch}" rx="14" fill="{c}" fill-opacity="0.07" stroke="{c}" stroke-opacity="0.5" stroke-width="1.5"/>')
+        b.append(f'<rect x="{x + 18}" y="{y0}" width="56" height="4" rx="2" fill="{c}"/>')
+        b.append(t(x + 18, y0 + 36, num, 13, c, 700, font=MONO))
+        b.append(t(x + 18, y0 + 68, name, 26, "#ffffff", 800))
+        b += [t(x + 18, y0 + 96 + k * 19, line, 14, "#cbd5e1") for k, line in enumerate(desc)]
+        b.append(f'<line x1="{x + 18}" y1="{y0 + 146}" x2="{x + cw - 18}" y2="{y0 + 146}" stroke="{c}" stroke-opacity="0.25"/>')
+        b.append(t(x + 18, y0 + 184, metric, 25 if len(metric) < 12 else 21, c, 800))
+        b += [t(x + 18, y0 + 208 + k * 18, line, 12.5, "#94a3b8") for k, line in enumerate(cap)]
+        if i < len(steps) - 1:
+            ax = x + cw
+            b.append(f'<line class="flow" x1="{ax + 1}" y1="{y0 + ch / 2}" x2="{ax + gap - 1}" y2="{y0 + ch / 2}" stroke="#64748b" stroke-width="2" stroke-dasharray="4 6" marker-end="url(#ar)"/>')
+    # return loop: lessons from Guard feed the next Build
+    xl, xr, yb = x0 + cw / 2, x0 + 4 * (cw + gap) + cw / 2, y0 + ch
+    loop = f"M{xr},{yb} L{xr},{yb + 34} Q{xr},{yb + 50} {xr - 16},{yb + 50} L{xl + 16},{yb + 50} Q{xl},{yb + 50} {xl},{yb + 34} L{xl},{yb + 4}"
+    b.append(f'<path class="flow" d="{loop}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 6" marker-end="url(#ar)"/>')
+    b.append(f'<rect x="{W / 2 - 150}" y="{yb + 38}" width="300" height="24" rx="12" fill="#0b1220"/>')
+    b.append(t(W / 2, yb + 55, "every lesson feeds the next build", 13, "#94a3b8", 500, "middle", MONO))
+    b.append(f'<circle r="6" fill="#ffffff"><animateMotion dur="5s" repeatCount="indefinite" path="{loop}"/></circle>')
+    return svg(W, H, "How I work: build everything as code; break it with real failures (14 in EdgeLock, 6 in TradeHunt); "
+                     "measure what users feel (0.5 s probes, 304 of 304 DNS lookups); fix it with a tool (QUIC outage 176 s to 25 s); "
+                     "guard against mistakes (bad Access policy flagged within 2 s)", "".join(b))
+
+
 STYLE_ONLY = BG.split('<defs>')[0]
 
 
@@ -142,6 +178,7 @@ def button(label, value, color, glyph):
 
 
 (OUT / "ai-workflow.svg").write_text(ai())
+(OUT / "how-i-work.svg").write_text(how())
 (OUT / "skill-stack.svg").write_text(skills())
 (OUT / "experience.svg").write_text(experience())
 (OUT / "contact-portfolio.svg").write_text(button("PORTFOLIO", "jeevanandh32.github.io", "#38bdf8", "◎"))
