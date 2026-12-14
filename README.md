@@ -12,7 +12,7 @@
 
 **Most labs stop once the config works. Mine start there.** I break the network the way production breaks, measure what users actually see, and build the fix. Every number below is measured, not estimated.
 
-<p align="center"><img src="assets/sections/how-i-work.svg" width="100%" alt="How I work: build everything as code; break it with real failures (14 in EdgeLock, 6 in TradeHunt); measure what users feel (0.5 s probes, 304 of 304 DNS lookups); fix it with a tool (QUIC outage 176 s to 25 s); guard against mistakes (bad Access policy flagged within 2 s)"></p>
+<p align="center"><img src="assets/sections/how-i-work.svg" width="100%" alt="How I work: build everything as code; break it with real failures (14 in EdgeLock, 6 in TradeHunt); measure what users feel (0.5 s probes, 304 of 304 DNS lookups); fix it with a tool (QUIC outage 176 s to 25 s); guard against mistakes (bad Access policy flagged in the first round)"></p>
 
 <p align="center">
   <img src="assets/career-traceroute.svg" width="100%" alt="traceroute of my career: 1 northeastern.edu, MS Telecom Networks and TA; 2 global-partners.wan, 890+ retail sites, 300+ incidents, 88% same-day; 3 cloudbridge.aws-azure, 4 IPsec/eBGP tunnels, 36.4 s DNS failover with Route 53 down; 4 fabricpilot.evpn, canary rollout and auto-rollback, 54 tests; 5 tradehunt.multicast, 18/18 blind diagnoses; 6 edgelock.zero-trust, no VPN and no open ports, 0 of 14 fail-open, QUIC outage 176 s to 25 s; 7 your team: network, network security and cloud engineer roles">

@@ -129,7 +129,7 @@ def how():
              ("02", "Break", "#f87171", ["Inject the failures real", "networks actually see"], "14 faults", ["injected in EdgeLock;", "6 incidents in TradeHunt"]),
              ("03", "Measure", "#facc15", ["Time what users feel,", "not what dashboards say"], "0.5 s probes", ["304 / 304 DNS lookups", "answered (CloudBridge)"]),
              ("04", "Fix", "#4ade80", ["Turn the lesson", "into a tool"], "176 → 25 s", ["QUIC outage with my", "watchdog (EdgeLock)"]),
-             ("05", "Guard", "#fb923c", ["Catch the mistake", "before users do"], "≤ 2 s", ["to flag a bad Access", "policy (EdgeLock)"])]
+             ("05", "Guard", "#fb923c", ["Catch the mistake", "before users do"], "1st round", ["to flag a bad Access", "policy (EdgeLock)"])]
     b = [t(52, 50, "HOW I WORK", 14, "#7dd3fc", 700), t(52, 84, "The same loop on every project", 27, "#ffffff", 800),
          t(W - 52, 50, "proof from my own repos", 12, "#64748b", 400, "end")]
     cw, gap, x0, y0, ch = 224, 14, 52, 112, 252
@@ -155,7 +155,7 @@ def how():
     b.append(f'<circle r="6" fill="#ffffff"><animateMotion dur="5s" repeatCount="indefinite" path="{loop}"/></circle>')
     return svg(W, H, "How I work: build everything as code; break it with real failures (14 in EdgeLock, 6 in TradeHunt); "
                      "measure what users feel (0.5 s probes, 304 of 304 DNS lookups); fix it with a tool (QUIC outage 176 s to 25 s); "
-                     "guard against mistakes (bad Access policy flagged within 2 s)", "".join(b))
+                     "guard against mistakes (bad Access policy flagged in the first round)", "".join(b))
 
 
 STYLE_ONLY = BG.split('<defs>')[0]
