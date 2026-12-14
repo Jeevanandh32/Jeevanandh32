@@ -13,7 +13,7 @@ I work on enterprise network troubleshooting and deployment. My lab projects exp
 
 - 🛠️ Network Engineer co-op at **Global Partners**: resolved 300+ WAN, LAN, Wi-Fi and POS incidents across 890+ retail sites at a 0.89-day MTTR, 90% without reassignment
 - 🎓 Graduate Teaching Assistant, **Linux for Network Engineers**, Northeastern University
-- 🤖 Projects: multi-cloud AWS–Azure hub-and-spoke networking in Terraform, multivendor EVPN-VXLAN automation with virtual Cisco NX-OS and Juniper Junos images, and market-data multicast troubleshooting on Arista
+- 🤖 Projects: zero-trust remote access with Cloudflare Tunnel and Access (no VPN, no open ports), multi-cloud AWS–Azure hub-and-spoke networking in Terraform, multivendor EVPN-VXLAN automation with virtual Cisco NX-OS and Juniper Junos images, and market-data multicast troubleshooting on Arista
 - 🧠 AI-assisted engineering: I use coding agents to support design and debugging, then check changes with automated tests, virtual-switch lab output, and recorded benchmarks
 
 <p align="center">
@@ -47,26 +47,26 @@ I work on enterprise network troubleshooting and deployment. My lab projects exp
   </tr>
   <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/TradeHunt"><img src="assets/cards/tradehunt.svg" width="100%" alt="TradeHunt: A/B multicast feeds on Arista with real Nasdaq data, plus feedscope, a capture analyzer; 18 of 18 blind diagnoses correct; capture loss count within 0.05% of the feed handler"></a></td>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/EdgeLock"><img src="assets/cards/edgelock.svg" width="100%" alt="EdgeLock: VPN-free zero-trust access with Cloudflare Tunnel and Access; QUIC-block outage cut from 176 s to 25 s by my watchdog; 0 of 14 fault injections failed open"></a></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab"><img src="assets/cards/sophos.svg" width="100%" alt="Sophos site-to-site VPN lab on AWS; 14 of 14 validation tests passed"></a></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/ProbePulse"><img src="assets/cards/probepulse.svg" width="100%" alt="ProbePulse: container network observability; 36.95 s median alert detection, 351 ms recovery"></a></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/Multi-Location-Network-Design-and-Implementation-using-Cisco-Packet-Tracer"><img src="assets/cards/multisite.svg" width="100%" alt="HA multi-site network: 5 sites, 8 routers, 11 switches; OSPF, EIGRP, GRE, HSRP"></a></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/Advanced-Network-Configuration-Troubleshooting"><img src="assets/cards/mpls.svg" width="100%" alt="Multi-AS BGP and MPLS L3VPN lab: AS 100 core, AS 65001 and 65002 customers"></a></td>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux"><img src="assets/cards/linux.svg" width="100%" alt="Linux network infrastructure: BIND9 DNS, strongSwan IPsec, automated backups"></a></td>
   </tr>
   <tr>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux"><img src="assets/cards/linux.svg" width="100%" alt="Linux network infrastructure: BIND9 DNS, strongSwan IPsec, automated backups"></a></td>
     <td width="50%"><a href="https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester"><img src="assets/cards/awss3.svg" width="100%" alt="AWS S3 diagnostic automation with Python and boto3, JSON report"></a></td>
-    <td width="50%"><a href="https://github.com/Jeevanandh32?tab=repositories"><img src="assets/cards/earlier.svg" width="100%" alt="Earlier Python networking projects: RSA encrypted chat and a multi-threaded TCP client-server"></a></td>
   </tr>
 </table>
 
 <p align="center">▶ Demos: <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>CloudBridge</b></a> · <a href="https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4"><b>FabricPilot</b></a> · <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>TradeHunt</b></a> · <a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4"><b>Sophos VPN</b></a></p>
 
 <details>
-<summary><b>📖 Featured project details: CloudBridge, FabricPilot, TradeHunt</b></summary>
+<summary><b>📖 Featured project details: CloudBridge, FabricPilot, TradeHunt, EdgeLock</b></summary>
 
 ### [CloudBridge: Multi-Cloud Hub-and-Spoke Network on AWS + Azure](https://github.com/Jeevanandh32/CloudBridge)
 
@@ -125,6 +125,17 @@ Six injected incidents, a silent-feed alert in 6.1–7.0 s, and a diagnostic too
 - `Arista EOS` `PIM-SSM` `IGMPv3` `OSPF` `MoldUDP64` `Python` `Prometheus` `Grafana` `tcpdump`
 
 ▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/tradehunt-demo.html)
+
+### [EdgeLock: Zero-Trust Remote Access, Broken on Purpose](https://github.com/Jeevanandh32/EdgeLock)
+
+[![EdgeLock](assets/edgelock.png)](https://github.com/Jeevanandh32/EdgeLock)
+
+An internal app published through **Cloudflare Tunnel** with no VPN and no open inbound ports, behind **Cloudflare Access** with per-path identity policies. I broke it 14 times with a probe every 0.5 s, then built two tools for the gaps ([failure analysis](https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md)):
+
+- **Fails closed:** connector crash, origin loss, network drop, replica failover and a pf firewall blocking UDP gave 0 of 14 fail-open results. Every failure was an outage or a login page, never exposure.
+- **QUIC watchdog:** a firewall silently dropping QUIC caused a 176 s outage, because the HTTP/2 fallback waits out exponential backoff. My watchdog probes the path with a real QUIC packet and pins HTTP/2 itself: users back in **25.2 s (−86 %)**, auto-revert to QUIC, 0 false alarms during a full network outage.
+- **Fail-closed guard:** checks the app from an attacker's view every 2 s (path tricks, forged tokens and headers, IPv6, DNS). A Bypass policy attached on purpose was flagged in the first round, while `/admin` stayed protected by its own Access app.
+- `Cloudflare Tunnel` `Cloudflare Access` `QUIC / HTTP/2` `macOS pf` `Python` `DNS`
 
 </details>
 
@@ -211,6 +222,7 @@ Python/boto3 tool for credential validation and S3 bucket, object, multipart-upl
 
 | Area | Tools and technologies |
 |---|---|
+| **Security** | Zero-trust access (Cloudflare Tunnel, Cloudflare Access, service tokens), IPsec/IKEv2 site-to-site VPN, Sophos Firewall, nftables, macOS pf, ACLs, Kubernetes NetworkPolicy |
 | **Networking** | TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, STP/RSTP, OSPF, BGP, ECMP, DHCP, DNS, NAT/PAT, MPLS, EVPN-VXLAN, IPsec/IKEv2 site-to-site VPN, multicast (PIM-SSM, IGMPv3) |
 | **Network platforms** | Cisco IOS/IOS XE, Cisco NX-OS, Cisco Meraki Dashboard, Junos OS, Arista EOS, Sophos Firewall (SFOS), Linux nftables firewalls |
 | **Automation** | Python, Bash, Ansible, Terraform, Netmiko, NetBox, Jinja2, YAML, REST APIs, JSON, Git, Bitbucket |
