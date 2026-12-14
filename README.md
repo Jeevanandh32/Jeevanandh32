@@ -63,7 +63,7 @@ I work on enterprise network troubleshooting and deployment. My lab projects exp
   </tr>
 </table>
 
-<p align="center">▶ Demos: <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>CloudBridge</b></a> · <a href="https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4"><b>FabricPilot</b></a> · <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>TradeHunt</b></a> · <a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4"><b>Sophos VPN</b></a></p>
+<p align="center">▶ Demos: <a href="https://jeevanandh32.github.io/#edgelock"><b>EdgeLock</b></a> · <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>CloudBridge</b></a> · <a href="https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4"><b>FabricPilot</b></a> · <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>TradeHunt</b></a> · <a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4"><b>Sophos VPN</b></a></p>
 
 <details>
 <summary><b>📖 Featured project details: CloudBridge, FabricPilot, TradeHunt, EdgeLock</b></summary>
@@ -128,7 +128,7 @@ Six injected incidents, a silent-feed alert in 6.1–7.0 s, and a diagnostic too
 
 ### [EdgeLock: Zero-Trust Remote Access, Broken on Purpose](https://github.com/Jeevanandh32/EdgeLock)
 
-[![EdgeLock](assets/edgelock.png)](https://github.com/Jeevanandh32/EdgeLock)
+[![EdgeLock](assets/edgelock.png)](https://jeevanandh32.github.io/#edgelock)
 
 An internal app published through **Cloudflare Tunnel** with no VPN and no open inbound ports, behind **Cloudflare Access** with per-path identity policies. I broke it 14 times with a probe every 0.5 s, then built two tools for the gaps ([failure analysis](https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md)):
 
@@ -136,6 +136,8 @@ An internal app published through **Cloudflare Tunnel** with no VPN and no open 
 - **QUIC watchdog:** a firewall silently dropping QUIC caused a 176 s outage, because the HTTP/2 fallback waits out exponential backoff. My watchdog probes the path with a real QUIC packet and pins HTTP/2 itself: users back in **25.2 s (−86 %)**, auto-revert to QUIC, 0 false alarms during a full network outage.
 - **Fail-closed guard:** checks the app from an attacker's view every 2 s (path tricks, forged tokens and headers, IPv6, DNS). A Bypass policy attached on purpose was flagged in the first round, while `/admin` stayed protected by its own Access app.
 - `Cloudflare Tunnel` `Cloudflare Access` `QUIC / HTTP/2` `macOS pf` `Python` `DNS`
+
+▶️ [Watch the 45-second demo](https://jeevanandh32.github.io/#edgelock)
 
 </details>
 
@@ -215,21 +217,21 @@ Python/boto3 tool for credential validation and S3 bucket, object, multipart-upl
 
 ## 🛠️ Skills
 
-<p align="center"><img src="assets/sections/skill-stack.svg" width="100%" alt="Skill stack: cloud (Transit Gateway, Site-to-Site VPN, PrivateLink, Route 53, EKS, Azure VPN Gateway, Azure DNS, Traffic Manager, AKS, GCP); automation (Python, Ansible, Terraform, NetBox, Netmiko, Jinja2, Bash, REST APIs, Git); routing and switching (OSPF, BGP, ECMP, EVPN-VXLAN, MPLS L3VPN, VLANs, STP, PIM-SSM, IGMPv3); security (IPsec, NAT, nftables, Sophos, ACLs, NetworkPolicy); platforms (Cisco IOS, NX-OS, Meraki, Junos, Arista EOS, Ubuntu, Docker, containerlab); observability (Prometheus, Grafana, SolarWinds, SNMP, Wireshark, tcpdump, ServiceNow)"></p>
+<p align="center"><img src="assets/sections/skill-stack.svg" width="100%" alt="Skill stack: cloud (Transit Gateway, Site-to-Site VPN, PrivateLink, Route 53, EKS, Azure VPN Gateway, Azure DNS, Traffic Manager, AKS, GCP); automation (Python, Ansible, Terraform, NetBox, Netmiko, Jinja2, Bash, REST APIs, Git); routing and switching (OSPF, BGP, ECMP, EVPN-VXLAN, MPLS L3VPN, VLANs, STP, PIM-SSM, IGMPv3, QUIC); security (zero trust, Cloudflare Tunnel and Access, IPsec, NAT, nftables, Sophos, ACLs); platforms (Cisco IOS, NX-OS, Meraki, Junos, Arista EOS, Ubuntu, Docker, containerlab); observability (Prometheus, Grafana, SolarWinds, SNMP, Wireshark, tcpdump, ServiceNow)"></p>
 
 <details>
 <summary><b>Full skills list</b></summary>
 
 | Area | Tools and technologies |
 |---|---|
-| **Security** | Zero-trust access (Cloudflare Tunnel, Cloudflare Access, service tokens), IPsec/IKEv2 site-to-site VPN, Sophos Firewall, nftables, macOS pf, ACLs, Kubernetes NetworkPolicy |
-| **Networking** | TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, STP/RSTP, OSPF, BGP, ECMP, DHCP, DNS, NAT/PAT, MPLS, EVPN-VXLAN, IPsec/IKEv2 site-to-site VPN, multicast (PIM-SSM, IGMPv3) |
-| **Network platforms** | Cisco IOS/IOS XE, Cisco NX-OS, Cisco Meraki Dashboard, Junos OS, Arista EOS, Sophos Firewall (SFOS), Linux nftables firewalls |
-| **Automation** | Python, Bash, Ansible, Terraform, Netmiko, NetBox, Jinja2, YAML, REST APIs, JSON, Git, Bitbucket |
-| **Systems** | Ubuntu Linux, VMware, Docker, Docker Compose, containerlab |
-| **Monitoring & troubleshooting** | SolarWinds Orion, SNMP, Prometheus, Grafana, ServiceNow, Wireshark, tcpdump |
+| **Security** | Zero-trust access (Cloudflare Tunnel, Cloudflare Access, identity policies, service tokens), IPsec/IKEv2 site-to-site VPN, Sophos Firewall, nftables, macOS pf, ACLs, Kubernetes NetworkPolicy, fail-open / fail-closed testing |
+| **Networking** | TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, STP/RSTP, OSPF, BGP, ECMP, DHCP, DNS, NAT/PAT, MPLS, EVPN-VXLAN, IPsec/IKEv2 site-to-site VPN, multicast (PIM-SSM, IGMPv3), QUIC / HTTP/2 |
+| **Network platforms** | Cisco IOS/IOS XE, Cisco NX-OS, Cisco Meraki Dashboard, Junos OS, Arista EOS, Sophos Firewall (SFOS), Linux nftables firewalls, Cloudflare Zero Trust |
+| **Automation** | Python, Bash, Ansible, Terraform, Netmiko, NetBox, Jinja2, FastAPI, YAML, REST APIs, JSON, Git, Bitbucket |
+| **Systems** | Ubuntu Linux, macOS (launchd, pf), VMware, Docker, Docker Compose, containerlab, Kubernetes (EKS, AKS) |
+| **Monitoring & troubleshooting** | SolarWinds Orion, SNMP, Prometheus, Grafana, ServiceNow, Wireshark, tcpdump, synthetic probes, fault injection |
 | **AI-assisted engineering** | AI coding agents, AI-assisted debugging and testing, human-in-the-loop automation |
-| **Cloud** | AWS (VPC, Transit Gateway, Site-to-Site VPN, PrivateLink, EKS, Route 53, S3, IAM, EC2, CloudFormation, boto3), Azure (VNet peering, VPN Gateway, Private Endpoint, Azure DNS, Traffic Manager, AKS, Monitor), Google Cloud (Compute Engine, Cloud Storage) |
+| **Cloud** | AWS (VPC, Transit Gateway, Site-to-Site VPN, PrivateLink, EKS, Route 53, S3, IAM, EC2, CloudFormation, boto3), Azure (VNet peering, VPN Gateway, Private Endpoint, Azure DNS, Traffic Manager, AKS, Monitor), Google Cloud (Compute Engine, Cloud Storage), Cloudflare (DNS, Tunnel, Access) |
 
 </details>
 
