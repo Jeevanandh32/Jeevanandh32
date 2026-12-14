@@ -5,38 +5,34 @@
 <p align="center">
   <a href="https://jeevanandh32.github.io"><b>🌐 Portfolio</b></a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/jeevanandhravi/"><b>💼 LinkedIn</b></a> &nbsp;·&nbsp;
+  <a href="https://jeevanandh32.github.io/#edgelock"><b>▶ EdgeLock demo</b></a> &nbsp;·&nbsp;
   <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>▶ CloudBridge demo</b></a> &nbsp;·&nbsp;
   <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>▶ TradeHunt demo</b></a>
 </p>
 
-I work on enterprise network troubleshooting and deployment. My lab projects explore validated configuration changes, staged rollouts, health checks, rollback, and cloud-network recovery under injected failures.
+**Most labs stop once the config works. Mine start there.** I break the network the way production breaks, measure what users actually see, and build the fix. Every number below is measured, not estimated.
 
-- 🛠️ Network Engineer co-op at **Global Partners**: resolved 300+ WAN, LAN, Wi-Fi and POS incidents across 890+ retail sites at a 0.89-day MTTR, 90% without reassignment
-- 🎓 Graduate Teaching Assistant, **Linux for Network Engineers**, Northeastern University
-- 🤖 Projects: zero-trust remote access with Cloudflare Tunnel and Access (no VPN, no open ports), multi-cloud AWS–Azure hub-and-spoke networking in Terraform, multivendor EVPN-VXLAN automation with virtual Cisco NX-OS and Juniper Junos images, and market-data multicast troubleshooting on Arista
-- 🧠 AI-assisted engineering: I use coding agents to support design and debugging, then check changes with automated tests, virtual-switch lab output, and recorded benchmarks
+### 🔁 How I work
+
+| Step | What it means | Where you can see it |
+|---|---|---|
+| **Build** | Everything as code, from one source of truth | [CloudBridge](https://github.com/Jeevanandh32/CloudBridge): AWS + Azure hub-and-spoke in Terraform · [FabricPilot](https://github.com/Jeevanandh32/FabricPilot): Cisco + Juniper configs from NetBox |
+| **Break** | Inject the failures real networks see | [EdgeLock](https://github.com/Jeevanandh32/EdgeLock): 14 fault injections · [TradeHunt](https://github.com/Jeevanandh32/TradeHunt): 6 market-data incidents |
+| **Measure** | Time what users experience, not what dashboards say | EdgeLock: a probe every 0.5 s · CloudBridge: 304 / 304 DNS lookups answered with Route 53 down |
+| **Fix** | Turn the lesson into a tool | EdgeLock's QUIC watchdog: outage **176 s → 25 s** · FabricPilot: canary auto-rollback |
+| **Guard** | Catch the mistake before users do | EdgeLock's fail-closed guard: bad policy flagged **within 2 s** · MindBridge AI: checks Terraform plans before apply |
+
+### 💬 Ask me about
+
+- Why a **crashed** tunnel connector returns 502 but a **clean stop** returns 530, and how that sends you to the wrong layer ([EdgeLock](https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md))
+- Why QUIC-to-HTTP/2 fallback took **3 minutes**, and how diagnosing the UDP path first cut it to 25 s ([EdgeLock](https://github.com/Jeevanandh32/EdgeLock))
+- A silent Cisco/Juniper EVPN failure every health check missed: NX-OS dropping Junos routes over an **Ethernet Tag mismatch** ([FabricPilot](https://github.com/Jeevanandh32/FabricPilot))
+- How **/28 fragmentation** stalled an EKS rollout while IPs were still free ([CloudBridge](https://github.com/Jeevanandh32/CloudBridge))
+- Why a feed handler that keeps up with the busiest second still needs **~1 MB of buffer** per socket ([TradeHunt](https://github.com/Jeevanandh32/TradeHunt))
 
 <p align="center">
   <img src="assets/career-traceroute.svg" width="100%" alt="traceroute of my career: 1 northeastern.edu, MS Telecom Networks and TA; 2 global-partners.wan, 890+ retail sites, 300+ incidents, 88% same-day; 3 cloudbridge.aws-azure, 4 IPsec/eBGP tunnels, 36.4 s DNS failover with Route 53 down; 4 fabricpilot.evpn, canary rollout and auto-rollback, 54 tests; 5 tradehunt.multicast, 18/18 blind diagnoses; 6 your team: cloud and network engineer roles">
 </p>
-
-## 📜 Certifications
-
-<p>
-  <a href="https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url"><img src="assets/jncia-junos-badge.png" alt="HPE JNCIA-Junos Certified Associate" width="110"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url"><img src="assets/terraform-associate-badge.png" alt="HashiCorp Certified: Terraform Associate (004)" width="110"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url"><img src="assets/amd-rocm-badge.png" alt="AMD ROCm Certified Associate" width="110"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url"><img src="assets/aws-application-networking-badge.png" alt="AWS Application Networking Demonstrated microcredential" width="110"></a>
-</p>
-
-- **Juniper Networks Certified Associate, Junos (JNCIA-Junos)**, Oct 2026 – Oct 2029 · [Verify](https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url)
-- **HashiCorp Certified: Terraform Associate (004)**, Nov 2026 – Nov 2028 · [Verify](https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url)
-- **AMD ROCm Certified Associate**, Oct 2026 – Oct 2028 · [Verify](https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url)
-- **AWS Application Networking Demonstrated** (microcredential, AWS Training and Certification), Nov 2026 – Nov 2027 · [Verify](https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url)
-- Master Network Automation with Python for Network Engineers (Udemy)
 
 ## 🚀 Projects
 
@@ -235,26 +231,33 @@ Python/boto3 tool for credential validation and S3 bucket, object, multipart-upl
 
 </details>
 
+## 📜 Certifications
+
+<p>
+  <a href="https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url"><img src="assets/jncia-junos-badge.png" alt="HPE JNCIA-Junos Certified Associate" width="110"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url"><img src="assets/terraform-associate-badge.png" alt="HashiCorp Certified: Terraform Associate (004)" width="110"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url"><img src="assets/amd-rocm-badge.png" alt="AMD ROCm Certified Associate" width="110"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url"><img src="assets/aws-application-networking-badge.png" alt="AWS Application Networking Demonstrated microcredential" width="110"></a>
+</p>
+
+- **Juniper Networks Certified Associate, Junos (JNCIA-Junos)**, Oct 2026 – Oct 2029 · [Verify](https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url)
+- **HashiCorp Certified: Terraform Associate (004)**, Nov 2026 – Nov 2028 · [Verify](https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url)
+- **AMD ROCm Certified Associate**, Oct 2026 – Oct 2028 · [Verify](https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url)
+- **AWS Application Networking Demonstrated** (microcredential, AWS Training and Certification), Nov 2026 – Nov 2027 · [Verify](https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url)
+- Master Network Automation with Python for Network Engineers (Udemy)
+
 ## 💼 Experience
 
 <p align="center"><img src="assets/sections/experience.svg" width="100%" alt="Experience timeline: R&D Intern at boAt, Jan to May 2024; Network Engineer co-op at Global Partners, Jan to Jun 2026, 300+ incidents across 890+ retail sites, 88% same-day; Graduate Teaching Assistant at Northeastern, Sep 2026 to present; MS Telecom Networks, Dec 2026"></p>
 
-**Graduate Teaching Assistant, Linux for Network Engineers**, Northeastern University · *Sep 2026 – Present*
-- Co-run hands-on Linux labs for 25+ graduate students: Ubuntu, Bash, and grep/awk/sed
-- Write step-by-step lab guides and code samples; troubleshoot students' Windows and macOS VM setups live during labs
+- **Network Engineer (Co-op), Global Partners** · *Jan – Jun 2026*: kept an 890+ site retail network running (300+ incidents, 0.89-day MTTR, 90% without reassignment) on Cisco ISR, Meraki and DMVPN
+- **Graduate Teaching Assistant, Linux for Network Engineers, Northeastern** · *Sep 2026 – present*: hands-on Linux labs for 25+ graduate students
+- **R&D Intern, boAt** · *Jan – May 2024*: C firmware for an earbud charging case (MCU + OLED over I2C)
 
-**Network Engineer (Co-op)**, Global Partners, Newton, MA · *Jan 2026 – Jun 2026*
-- Kept an 890+ site retail network running: resolved 300+ WAN, LAN, Wi-Fi and POS incidents at a **0.89-day MTTR**, with 88% resolved the same day and **90% without reassignment**, documenting each fix in ServiceNow
-- Isolated Layer 1–3 root causes on Cisco ISR routers and switches (VLAN mismatches, port-security violations, DHCP errors, DMVPN tunnel failures) using SolarWinds Orion, IP SLA, ARP/MAC tables and interface counters
-- Drove **60+ ISP and carrier escalations** to restoration and handled **50+ after-hours outages** on call, coordinating onsite technicians and store managers until service returned
-- Configured Cisco routers, switches and Meraki APs for new-site deployments (VLANs, trunks, DHCP, DMVPN, EIGRP, ACLs, voice VLANs with QoS), validating connectivity before go-live
-- Supported the Cradlepoint-to-Meraki cellular backup migration: provisioned MG52E gateways and verified failover when the primary circuit dropped
-- Prepared new Cisco ISR routers for rollout (IOS upgrades, security licenses) and set up network access for PDU/RPDU and UPS units
-- Built a replica site lab and trained **7 IT engineers** to handle Layer 1 support, freeing the network team for Layer 2/3 work
-
-**R&D Intern**, boAt (Imagine Marketing), Bangalore, India · *Jan 2024 – May 2024*
-- Prototyped and debugged C firmware for a TWS earbud charging case (TI MSPM0L1306 MCU, SSD1306 OLED over I2C), versioned in Git
-- Documented test and debugging procedures with the hardware, QA and product teams
+Full details: [portfolio → experience](https://jeevanandh32.github.io/#experience)
 
 ## 📫 Contact
 
