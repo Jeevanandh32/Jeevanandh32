@@ -14,34 +14,36 @@
 
 <p align="center"><img src="assets/sections/how-i-work.svg" width="100%" alt="How I work: build everything as code; break it with real failures (14 in EdgeLock, 6 in TradeHunt); measure what users feel (0.5 s probes, 304 of 304 DNS lookups); fix it with a tool (QUIC outage 176 s to 25 s); guard against mistakes (bad Access policy flagged within 2 s)"></p>
 
-### 💬 Ask me about (click for the short answer)
+### 🐛 Five debugging stories I'd love to walk you through
+
+<sub>Click one for the short version. Each is measured in my own lab.</sub>
 
 <details>
-<summary><b>Why a crashed tunnel returns 502 but a clean stop returns 530</b> · EdgeLock</summary>
+<summary><b>The 502 that lied:</b> a crashed tunnel blamed the app &nbsp;<code>EdgeLock</code></summary>
 
 A clean stop unregisters the connector, so Cloudflare answers **530 / error 1033**: no connector. A crash leaves dead connections that the edge keeps sending requests into until they time out, so users see **502**, which normally means "the app is down". The error code points at the wrong layer for seconds to about a minute, so I check the connector log before trusting a 502. [Failure analysis →](https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md)
 </details>
 
 <details>
-<summary><b>Why QUIC-to-HTTP/2 fallback took 3 minutes, and how I cut it to 25 s</b> · EdgeLock</summary>
+<summary><b>176 s → 25 s:</b> beating QUIC's slow fallback with my own watchdog &nbsp;<code>EdgeLock</code></summary>
 
 When a firewall silently drops UDP, cloudflared only falls back to HTTP/2 after repeated QUIC dial failures, spaced out by exponential backoff: **176 s** of outage. My watchdog acts on a diagnosis instead: it sends a real QUIC packet and opens a TCP connection to the edge. UDP ✗ + TCP ✓ means QUIC is blocked, so it pins HTTP/2. Users were back in **25.2 s**, it switched back to QUIC on its own, and it raised 0 false alarms during a full network outage. [EdgeLock →](https://github.com/Jeevanandh32/EdgeLock)
 </details>
 
 <details>
-<summary><b>A Cisco/Juniper EVPN failure that every health check missed</b> · FabricPilot</summary>
+<summary><b>Every health check green, EVPN still broken</b> between Cisco and Juniper &nbsp;<code>FabricPilot</code></summary>
 
 The BGP and VXLAN health checks all passed, but NX-OS was silently dropping the EVPN routes Junos advertised because of an **Ethernet Tag mismatch**. I traced it across both vendors and fixed it in the Junos template, so every future render is correct. [FabricPilot →](https://github.com/Jeevanandh32/FabricPilot)
 </details>
 
 <details>
-<summary><b>How /28 fragmentation stalled an EKS rollout with IPs still free</b> · CloudBridge</summary>
+<summary><b>Free IPs, but no room for pods:</b> how /28 fragmentation stalled EKS &nbsp;<code>CloudBridge</code></summary>
 
 Pods were getting addresses in **/28 blocks**. The subnet still had free IPs, but no free contiguous /28, so new nodes couldn't get pod addresses and the rollout stalled. Watching free IPs would have missed it; free /28 blocks is the number that matters. Custom networking took pods from **18 to 204**. [CloudBridge →](https://github.com/Jeevanandh32/CloudBridge)
 </details>
 
 <details>
-<summary><b>Why a feed handler sized for the busiest second still needs ~1 MB of buffer</b> · TradeHunt</summary>
+<summary><b>The millisecond the average hides:</b> 2.3× bursts in a real Nasdaq feed &nbsp;<code>TradeHunt</code></summary>
 
 On the real Nasdaq open at full speed, the busiest **1 ms** ran at 47,000 packets/s per feed: **2.3×** the busiest second. Per-second averages hide that burst, so a consumer that keeps up with the busiest second still needs about **1 MB of socket buffer** to avoid drops. My capture analyzer, feedscope, measures it from any MoldUDP64 capture. [TradeHunt →](https://github.com/Jeevanandh32/TradeHunt)
 </details>
