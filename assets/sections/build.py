@@ -107,8 +107,8 @@ def experience():
     b.append(f'<line x1="70" y1="{y}" x2="1210" y2="{y}" stroke="#334155" stroke-width="3"/>')
     stops = [(150, "Jan – May 2024", "R&D Intern", "boAt · Bangalore", ["C firmware, TWS charging case", "TI MSP MCU · OLED over I2C"], "#94a3b8"),
              (470, "Jan – Jun 2026", "Network Engineer (Co-op)", "Global Partners · Newton, MA", ["300+ incidents · 890+ retail sites", "88% same-day · 60+ carrier escalations"], "#38bdf8"),
-             (800, "Sep 2026 – present", "Graduate Teaching Assistant", "Northeastern · Linux for Network Engineers", ["Labs for 25+ graduate students", "lab guides · VM troubleshooting"], "#4ade80"),
-             (1110, "Dec 2026", "MS Telecom Networks", "Northeastern University", ["JNCIA-Junos · Terraform Associate", "open to relocation"], "#a78bfa")]
+             (800, "Sep – Dec 2026", "Graduate Teaching Assistant", "Northeastern · Linux for Network Engineers", ["Labs for 25+ graduate students", "lab guides · VM troubleshooting"], "#4ade80"),
+             (1110, "Graduated Dec 2026", "MS Telecom Networks", "Northeastern University", ["JNCIA-Junos · Terraform Associate", "open to relocation"], "#a78bfa")]
     b.append(f'<circle cy="{y}" r="5" fill="#ffffff" opacity="0.85"><animate attributeName="cx" values="70;1210" dur="6s" repeatCount="indefinite"/></circle>')
     b.append(f'<circle class="ring" cx="800" cy="{y}" r="11" fill="none" stroke="#4ade80" stroke-width="3"/>')
     for x, when, role, org, lines, c in stops:
@@ -118,7 +118,7 @@ def experience():
         b.append(t(x, y + 62, org, 12.5, "#a9b8cf", 400, "middle"))
         for i, s in enumerate(lines):
             b.append(t(x, y + 88 + i * 19, s, 12.5, "#cbd5e1", 400, "middle"))
-    return svg(1280, 290, "Experience: boAt R&D intern 2024; Global Partners network engineer co-op 2026; Northeastern TA; MS Dec 2026", "".join(b))
+    return svg(1280, 290, "Experience: boAt R&D intern 2024; Global Partners network engineer co-op 2026; Northeastern TA, Sep to Dec 2026; MS graduated Dec 2026", "".join(b))
 
 
 # ---------- contact buttons ----------

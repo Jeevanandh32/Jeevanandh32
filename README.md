@@ -235,10 +235,10 @@ Python/boto3 tool for credential validation and S3 bucket, object, multipart-upl
 
 ## 💼 Experience
 
-<p align="center"><img src="assets/sections/experience.svg" width="100%" alt="Experience timeline: R&D Intern at boAt, Jan to May 2024; Network Engineer co-op at Global Partners, Jan to Jun 2026, 300+ incidents across 890+ retail sites, 88% same-day; Graduate Teaching Assistant at Northeastern, Sep 2026 to present; MS Telecom Networks, Dec 2026"></p>
+<p align="center"><img src="assets/sections/experience.svg" width="100%" alt="Experience timeline: R&D Intern at boAt, Jan to May 2024; Network Engineer co-op at Global Partners, Jan to Jun 2026, 300+ incidents across 890+ retail sites, 88% same-day; Graduate Teaching Assistant at Northeastern, Sep to Dec 2026; MS Telecom Networks, graduated Dec 2026"></p>
 
 - **Network Engineer (Co-op), Global Partners** · *Jan – Jun 2026*: kept an 890+ site retail network running (300+ incidents, 0.89-day MTTR, 90% without reassignment) on Cisco ISR, Meraki and DMVPN
-- **Graduate Teaching Assistant, Linux for Network Engineers, Northeastern** · *Sep 2026 – present*: hands-on Linux labs for 25+ graduate students
+- **Graduate Teaching Assistant, Linux for Network Engineers, Northeastern** · *Sep – Dec 2026*: hands-on Linux labs for 25+ graduate students
 - **R&D Intern, boAt** · *Jan – May 2024*: C firmware for an earbud charging case (MCU + OLED over I2C)
 
 Full details: [portfolio → experience](https://jeevanandh32.github.io/#experience)
