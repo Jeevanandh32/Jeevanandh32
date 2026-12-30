@@ -50,7 +50,7 @@
 <p align="center">▶ Demos: <a href="https://jeevanandh32.github.io/#edgelock"><b>EdgeLock</b></a> · <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>CloudBridge</b></a> · <a href="https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4"><b>FabricPilot</b></a> · <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>TradeHunt</b></a> · <a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4"><b>Sophos VPN</b></a></p>
 
 <details>
-<summary><b>📖 Featured project details: FabricPilot, TradeHunt</b></summary>
+<summary><b>📖 Featured project details: FabricPilot</b></summary>
 
 ### [FabricPilot: Multivendor EVPN-VXLAN Fabric Automation](https://github.com/Jeevanandh32/FabricPilot)
 
@@ -66,25 +66,6 @@ One source of truth (NetBox/YAML) drives Cisco NX-OS and Juniper Junos configs. 
 - `Python` `Jinja2` `Netmiko` `Ansible` `NetBox` `containerlab` `Google Cloud` `BGP EVPN` `VXLAN`
 
 ▶️ [Watch the 2-minute demo](https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4)
-
-### [TradeHunt: Market-Data Feed Troubleshooting on Redundant Multicast](https://github.com/Jeevanandh32/TradeHunt)
-
-[![TradeHunt](https://github.com/Jeevanandh32/TradeHunt/raw/main/docs/cover.png)](https://jeevanandh32.github.io/tradehunt-demo.html)
-
-Rebuilds how exchanges deliver market data:
-- **Feeds:** redundant A/B multicast feeds over four Arista cEOS switches.
-- **Data:** real Nasdaq TotalView-ITCH data, replayed at 1/10 speed.
-- **Incidents:** each failure is diagnosed the way a market-data support engineer would.
-
-Six injected incidents, a silent-feed alert in 6.1–7.0 s, and a diagnostic tool that was correct in 18 of 18 blind runs ([results](https://github.com/Jeevanandh32/TradeHunt/blob/main/RESULTS.md)).
-
-**feedscope**, a feed-quality and microburst analyzer for any MoldUDP64 packet capture:
-- **Microbursts:** on the real Nasdaq open at full speed, the busiest 1 ms ran at 47,000 packets/s per feed, 2.3× the busiest second. A consumer that keeps up with the busiest second still needs about 1 MB of buffer per socket.
-- **Accuracy:** found injected loss exactly, even with packets reordered. On a real lab capture, its feed A loss count matched the feed handler's own count within 0.05%.
-
-- `Arista EOS` `PIM-SSM` `IGMPv3` `OSPF` `MoldUDP64` `Python` `Prometheus` `Grafana` `tcpdump`
-
-▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/tradehunt-demo.html)
 
 </details>
 
@@ -127,6 +108,25 @@ Six controlled failure tests, each measured ([results](https://github.com/Jeevan
 - `Terraform` `AWS Transit Gateway` `Site-to-Site VPN` `Azure VPN Gateway` `IPsec/IKEv2` `BGP/ECMP` `EKS` `AKS/Cilium` `Route 53` `Azure DNS` `Traffic Manager` `nftables` `Python`
 
 ▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/cloudbridge-demo.html)
+
+### [TradeHunt: Market-Data Feed Troubleshooting on Redundant Multicast](https://github.com/Jeevanandh32/TradeHunt)
+
+[![TradeHunt](https://github.com/Jeevanandh32/TradeHunt/raw/main/docs/cover.png)](https://jeevanandh32.github.io/tradehunt-demo.html)
+
+Rebuilds how exchanges deliver market data:
+- **Feeds:** redundant A/B multicast feeds over four Arista cEOS switches.
+- **Data:** real Nasdaq TotalView-ITCH data, replayed at 1/10 speed.
+- **Incidents:** each failure is diagnosed the way a market-data support engineer would.
+
+Six injected incidents, a silent-feed alert in 6.1–7.0 s, and a diagnostic tool that was correct in 18 of 18 blind runs ([results](https://github.com/Jeevanandh32/TradeHunt/blob/main/RESULTS.md)).
+
+**feedscope**, a feed-quality and microburst analyzer for any MoldUDP64 packet capture:
+- **Microbursts:** on the real Nasdaq open at full speed, the busiest 1 ms ran at 47,000 packets/s per feed, 2.3× the busiest second. A consumer that keeps up with the busiest second still needs about 1 MB of buffer per socket.
+- **Accuracy:** found injected loss exactly, even with packets reordered. On a real lab capture, its feed A loss count matched the feed handler's own count within 0.05%.
+
+- `Arista EOS` `PIM-SSM` `IGMPv3` `OSPF` `MoldUDP64` `Python` `Prometheus` `Grafana` `tcpdump`
+
+▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/tradehunt-demo.html)
 
 ### [Cisco IS-IS ECMP Lab on Physical Hardware](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
 

@@ -18,7 +18,7 @@ PROJECTS = [
     ("fabricpilot", "NETWORK AUTOMATION", "#4ade80", True, "FabricPilot",
      ["Cisco NX-OS + Juniper Junos EVPN-VXLAN", "from NetBox/YAML, staged canary-first"],
      "54 tests", "canary → health gate → auto-rollback", ["Python", "Ansible", "NetBox", "containerlab"]),
-    ("tradehunt", "MARKET-DATA NETWORKING", "#a78bfa", True, "TradeHunt",
+    ("tradehunt", "MARKET-DATA NETWORKING", "#a78bfa", False, "TradeHunt",
      ["A/B multicast feeds on Arista with real Nasdaq", "data, plus feedscope, a capture analyzer"],
      "18 / 18", "blind diagnoses · feedscope matched the lab to 0.05%", ["Arista EOS", "PIM-SSM", "Prometheus", "tcpdump"]),
     ("edgelock", "ZERO-TRUST SECURITY", "#f38020", False, "EdgeLock",
