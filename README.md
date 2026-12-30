@@ -14,6 +14,24 @@
 
 <p align="center"><img src="assets/sections/how-i-work.svg" width="100%" alt="How I work: build everything as code; break it with real failures (14 in EdgeLock, 6 in TradeHunt); measure what users feel (0.5 s probes, 304 of 304 DNS lookups); fix it with a tool (QUIC outage 176 s to 25 s); guard against mistakes (bad Access policy flagged in the first round)"></p>
 
+## 📜 Certifications
+
+<p>
+  <a href="https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url"><img src="assets/jncia-junos-badge.png" alt="HPE JNCIA-Junos Certified Associate" width="110"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url"><img src="assets/terraform-associate-badge.png" alt="HashiCorp Certified: Terraform Associate (004)" width="110"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url"><img src="assets/amd-rocm-badge.png" alt="AMD ROCm Certified Associate" width="110"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url"><img src="assets/aws-application-networking-badge.png" alt="AWS Application Networking Demonstrated microcredential" width="110"></a>
+</p>
+
+- **Juniper Networks Certified Associate, Junos (JNCIA-Junos)**, Oct 2026 – Oct 2029 · [Verify](https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url)
+- **HashiCorp Certified: Terraform Associate (004)**, Nov 2026 – Nov 2028 · [Verify](https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url)
+- **AMD ROCm Certified Associate**, Oct 2026 – Oct 2028 · [Verify](https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url)
+- **AWS Application Networking Demonstrated** (microcredential, AWS Training and Certification), Nov 2026 – Nov 2027 · [Verify](https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url)
+- Master Network Automation with Python for Network Engineers (Udemy)
+
 ## 🚀 Projects
 
 <table>
@@ -235,24 +253,6 @@ Physical Cisco hardware on my desk, cabled by hand and configured over a console
 | **Cloud** | AWS (VPC, Transit Gateway, Site-to-Site VPN, PrivateLink, EKS, Route 53, IAM, EC2, CloudFormation), Azure (VNet peering, VPN Gateway, Private Endpoint, Azure DNS, Traffic Manager, AKS, Monitor), Google Cloud (Compute Engine, Cloud Storage), Cloudflare (DNS, Tunnel, Access) |
 
 </details>
-
-## 📜 Certifications
-
-<p>
-  <a href="https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url"><img src="assets/jncia-junos-badge.png" alt="HPE JNCIA-Junos Certified Associate" width="110"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url"><img src="assets/terraform-associate-badge.png" alt="HashiCorp Certified: Terraform Associate (004)" width="110"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url"><img src="assets/amd-rocm-badge.png" alt="AMD ROCm Certified Associate" width="110"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url"><img src="assets/aws-application-networking-badge.png" alt="AWS Application Networking Demonstrated microcredential" width="110"></a>
-</p>
-
-- **Juniper Networks Certified Associate, Junos (JNCIA-Junos)**, Oct 2026 – Oct 2029 · [Verify](https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url)
-- **HashiCorp Certified: Terraform Associate (004)**, Nov 2026 – Nov 2028 · [Verify](https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url)
-- **AMD ROCm Certified Associate**, Oct 2026 – Oct 2028 · [Verify](https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url)
-- **AWS Application Networking Demonstrated** (microcredential, AWS Training and Certification), Nov 2026 – Nov 2027 · [Verify](https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url)
-- Master Network Automation with Python for Network Engineers (Udemy)
 
 ## 💼 Experience
 
