@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Jeevanandh Ravi: Network Engineer, cloud networking and automation. Featured projects: CloudBridge (36.4 s failover with Route 53 down), FabricPilot (canary, health gate, rollback), TradeHunt (18 of 18 blind diagnoses), EdgeLock (zero-trust access, QUIC outage cut from 176 s to 25 s)">
+  <img src="assets/banner.svg" width="100%" alt="Jeevanandh Ravi: Network Engineer, cloud networking and automation. Projects: CloudBridge (36.4 s failover with Route 53 down), FabricPilot (canary, health gate, rollback), TradeHunt (18 of 18 blind diagnoses), EdgeLock (zero-trust access, QUIC outage cut from 176 s to 25 s)">
 </p>
 
 <p align="center">
@@ -22,12 +22,12 @@
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/CloudBridge"><img src="assets/cards/cloudbridge.svg" width="100%" alt="CloudBridge: multi-cloud hub-and-spoke on AWS and Azure; 36.4 s failover with Route 53 unreachable"></a></td>
     <td width="50%"><a href="https://github.com/Jeevanandh32/FabricPilot"><img src="assets/cards/fabricpilot.svg" width="100%" alt="FabricPilot: Cisco and Juniper EVPN-VXLAN automation; 54 tests; canary, health gate, auto-rollback"></a></td>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/TradeHunt"><img src="assets/cards/tradehunt.svg" width="100%" alt="TradeHunt: A/B multicast feeds on Arista with real Nasdaq data, plus feedscope, a capture analyzer; 18 of 18 blind diagnoses correct; capture loss count within 0.05% of the feed handler"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/TradeHunt"><img src="assets/cards/tradehunt.svg" width="100%" alt="TradeHunt: A/B multicast feeds on Arista with real Nasdaq data, plus feedscope, a capture analyzer; 18 of 18 blind diagnoses correct; capture loss count within 0.05% of the feed handler"></a></td>
     <td width="50%"><a href="https://github.com/Jeevanandh32/EdgeLock"><img src="assets/cards/edgelock.svg" width="100%" alt="EdgeLock: VPN-free zero-trust access with Cloudflare Tunnel and Access; QUIC-block outage cut from 176 s to 25 s by my watchdog; 0 of 14 fault injections failed open"></a></td>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/CloudBridge"><img src="assets/cards/cloudbridge.svg" width="100%" alt="CloudBridge: multi-cloud hub-and-spoke on AWS and Azure; 36.4 s failover with Route 53 unreachable"></a></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab"><img src="assets/cards/isis.svg" width="100%" alt="Cisco IS-IS ECMP Lab on physical hardware: 3 Cisco 1921 routers and a Catalyst 3560; two equal-cost next hops in CEF, source IP picks the path; VRF-Lite with overlapping customer addresses"></a></td>
@@ -50,31 +50,7 @@
 <p align="center">▶ Demos: <a href="https://jeevanandh32.github.io/#edgelock"><b>EdgeLock</b></a> · <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>CloudBridge</b></a> · <a href="https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4"><b>FabricPilot</b></a> · <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>TradeHunt</b></a> · <a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4"><b>Sophos VPN</b></a></p>
 
 <details>
-<summary><b>📖 Featured project details: CloudBridge, FabricPilot, TradeHunt, EdgeLock</b></summary>
-
-### [CloudBridge: Multi-Cloud Hub-and-Spoke Network on AWS + Azure](https://github.com/Jeevanandh32/CloudBridge)
-
-[![CloudBridge](https://github.com/Jeevanandh32/CloudBridge/raw/main/docs/cover.png)](https://jeevanandh32.github.io/cloudbridge-demo.html)
-
-An active-passive network across AWS and Azure, built in Terraform:
-- **AWS:** a Transit Gateway hub with inspection firewalls.
-- **Azure:** a hub VNet with a firewall VM and a peered AKS spoke.
-- **Between them:** a 4-tunnel active-active IPsec/eBGP VPN with ECMP.
-- **DNS:** served by both Route 53 and Azure DNS/Traffic Manager.
-
-Six controlled failure tests, each measured ([results](https://github.com/Jeevanandh32/CloudBridge#results)):
-
-- **DNS:** with every Route 53 name server unreachable, Azure DNS answered 304 of 304 lookups and users failed over in 36.4 s.
-- **Region loss:** with the app and all four tunnels cut, users reached Azure in 41.7 s (102 s in the earlier single-provider build).
-- **BGP:** a configuration break on one tunnel dropped no packets across 16 test flows. A VPN gateway instance reset paused 38% of flows for 22–31 s, with no full outage.
-- **Failures that look healthy, found and fixed:**
-  - a missing Transit Gateway route that blackholed traffic;
-  - /28 fragmentation that stalled an EKS rollout (custom networking then took pods from 18 to 204);
-  - an AKS inbound path dropped by the node security group.
-- **MindBridge AI:** a read-only Python tool I built that checks Terraform plans before apply and warned 9–14 minutes before an injected packet-loss ramp crossed 5 %, with no false alarms.
-- `Terraform` `AWS Transit Gateway` `Site-to-Site VPN` `Azure VPN Gateway` `IPsec/IKEv2` `BGP/ECMP` `EKS` `AKS/Cilium` `Route 53` `Azure DNS` `Traffic Manager` `nftables` `Python`
-
-▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/cloudbridge-demo.html)
+<summary><b>📖 Featured project details: FabricPilot, TradeHunt</b></summary>
 
 ### [FabricPilot: Multivendor EVPN-VXLAN Fabric Automation](https://github.com/Jeevanandh32/FabricPilot)
 
@@ -110,23 +86,47 @@ Six injected incidents, a silent-feed alert in 6.1–7.0 s, and a diagnostic too
 
 ▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/tradehunt-demo.html)
 
+</details>
+
+<details>
+<summary><b>📂 More project details</b></summary>
+
 ### [EdgeLock: Zero-Trust Remote Access, Broken on Purpose](https://github.com/Jeevanandh32/EdgeLock)
 
 [![EdgeLock](assets/edgelock.png)](https://jeevanandh32.github.io/#edgelock)
 
 An internal app published through **Cloudflare Tunnel** with no VPN and no open inbound ports, behind **Cloudflare Access** with per-path identity policies. I broke it 14 times with a probe every 0.5 s, then built two tools for the gaps ([failure analysis](https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md)):
 
-- **Fails closed:** connector crash, origin loss, network drop, replica failover and a pf firewall blocking UDP gave 0 of 14 fail-open results. Every failure was an outage or a login page, never exposure.
-- **QUIC watchdog:** a firewall silently dropping QUIC caused a 176 s outage, because the HTTP/2 fallback waits out exponential backoff. My watchdog probes the path with a real QUIC packet and pins HTTP/2 itself: users back in **25.2 s (−86 %)**, auto-revert to QUIC, 0 false alarms during a full network outage.
+- **Fails closed:** connector crash, origin loss, network drop, replica failover and a pf firewall blocking UDP all failed closed: none exposed the app.
+- **QUIC watchdog:** a firewall silently dropping QUIC caused a 176 s outage, because the HTTP/2 fallback waits out exponential backoff. My watchdog probes the path with a real QUIC packet and pins HTTP/2 itself: users back in **25.2 s (−86 %)**, auto-revert to QUIC, no false failovers in a network-down test.
 - **Fail-closed guard:** checks the app from an attacker's view every 2 s (path tricks, forged tokens and headers, IPv6, DNS). A Bypass policy attached on purpose was flagged in the first round, while `/admin` stayed protected by its own Access app.
 - `Cloudflare Tunnel` `Cloudflare Access` `QUIC / HTTP/2` `macOS pf` `Python` `DNS`
 
 ▶️ [Watch the 45-second demo](https://jeevanandh32.github.io/#edgelock)
 
-</details>
+### [CloudBridge: Multi-Cloud Hub-and-Spoke Network on AWS + Azure](https://github.com/Jeevanandh32/CloudBridge)
 
-<details>
-<summary><b>📂 More project details</b></summary>
+[![CloudBridge](https://github.com/Jeevanandh32/CloudBridge/raw/main/docs/cover.png)](https://jeevanandh32.github.io/cloudbridge-demo.html)
+
+An active-passive network across AWS and Azure, built in Terraform:
+- **AWS:** a Transit Gateway hub with inspection firewalls.
+- **Azure:** a hub VNet with a firewall VM and a peered AKS spoke.
+- **Between them:** a 4-tunnel active-active IPsec/eBGP VPN with ECMP.
+- **DNS:** served by both Route 53 and Azure DNS/Traffic Manager.
+
+Six controlled failure tests, each measured ([results](https://github.com/Jeevanandh32/CloudBridge#results)):
+
+- **DNS:** with every Route 53 name server unreachable, Azure DNS answered 304 of 304 lookups and users failed over in 36.4 s.
+- **Region loss:** with the app and all four tunnels cut, users reached Azure in 41.7 s (102 s in the earlier single-provider build).
+- **BGP:** a configuration break on one tunnel dropped no packets across 16 test flows. A VPN gateway instance reset paused 38% of flows for 22–31 s, with no full outage.
+- **Failures that look healthy, found and fixed:**
+  - a missing Transit Gateway route that blackholed traffic;
+  - /28 fragmentation that stalled an EKS rollout (custom networking then took pods from 18 to 204);
+  - an AKS inbound path dropped by the node security group.
+- **MindBridge AI:** a read-only Python tool I built that checks Terraform plans before apply and warned 9–14 minutes before an injected packet-loss ramp crossed 5 %, with no false alarms.
+- `Terraform` `AWS Transit Gateway` `Site-to-Site VPN` `Azure VPN Gateway` `IPsec/IKEv2` `BGP/ECMP` `EKS` `AKS/Cilium` `Route 53` `Azure DNS` `Traffic Manager` `nftables` `Python`
+
+▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/cloudbridge-demo.html)
 
 ### [Cisco IS-IS ECMP Lab on Physical Hardware](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
 

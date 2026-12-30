@@ -12,7 +12,7 @@ W, H = 600, 300
 
 PROJECTS = [
     # file, kind, accent, featured, title, pitch (2 lines), metric, metric caption, chips
-    ("cloudbridge", "CLOUD NETWORKING", "#38bdf8", True, "CloudBridge",
+    ("cloudbridge", "CLOUD NETWORKING", "#38bdf8", False, "CloudBridge",
      ["Multi-cloud hub-and-spoke on AWS + Azure:", "4-tunnel IPsec/eBGP VPN, DNS on two providers"],
      "36.4 s", "failover with Route 53 unreachable", ["Terraform", "Transit Gateway", "BGP / ECMP", "EKS · AKS"]),
     ("fabricpilot", "NETWORK AUTOMATION", "#4ade80", True, "FabricPilot",
@@ -21,7 +21,7 @@ PROJECTS = [
     ("tradehunt", "MARKET-DATA NETWORKING", "#a78bfa", True, "TradeHunt",
      ["A/B multicast feeds on Arista with real Nasdaq", "data, plus feedscope, a capture analyzer"],
      "18 / 18", "blind diagnoses · feedscope matched the lab to 0.05%", ["Arista EOS", "PIM-SSM", "Prometheus", "tcpdump"]),
-    ("edgelock", "ZERO-TRUST SECURITY", "#f38020", True, "EdgeLock",
+    ("edgelock", "ZERO-TRUST SECURITY", "#f38020", False, "EdgeLock",
      ["VPN-free access via Cloudflare Tunnel + Access,", "broken 14 times; QUIC watchdog + fail-closed guard"],
      "176 → 25 s", "QUIC-block outage cut by my watchdog · 0 fail-open", ["Cloudflare Access", "QUIC", "macOS pf", "Python"]),
     ("isis", "PHYSICAL CISCO LAB", "#818cf8", False, "Cisco IS-IS ECMP Lab",
