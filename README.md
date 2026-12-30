@@ -29,14 +29,6 @@
     <td width="50%"><a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab"><img src="assets/cards/isis.svg" width="100%" alt="Cisco IS-IS ECMP Lab on physical hardware: 3 Cisco 1921 routers and a Catalyst 3560; two equal-cost next hops in CEF, source IP picks the path; VRF-Lite with overlapping customer addresses"></a></td>
     <td width="50%"><a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab"><img src="assets/cards/sophos.svg" width="100%" alt="Sophos site-to-site VPN lab on AWS; 14 of 14 validation tests passed"></a></td>
   </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/ProbePulse"><img src="assets/cards/probepulse.svg" width="100%" alt="ProbePulse: container network observability; 36.95 s median alert detection, 351 ms recovery"></a></td>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/Multi-Location-Network-Design-and-Implementation-using-Cisco-Packet-Tracer"><img src="assets/cards/multisite.svg" width="100%" alt="HA multi-site network: 5 sites, 8 routers, 11 switches; OSPF, EIGRP, GRE, HSRP"></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/Advanced-Network-Configuration-Troubleshooting"><img src="assets/cards/mpls.svg" width="100%" alt="Multi-AS BGP and MPLS L3VPN lab: AS 100 core, AS 65001 and 65002 customers"></a></td>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux"><img src="assets/cards/linux.svg" width="100%" alt="Linux network infrastructure: BIND9 DNS, strongSwan IPsec, automated backups"></a></td>
-  </tr>
 </table>
 
 <p align="center">▶ Demos: <a href="https://jeevanandh32.github.io/#edgelock"><b>EdgeLock</b></a> · <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>CloudBridge</b></a> · <a href="https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4"><b>FabricPilot</b></a> · <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>TradeHunt</b></a> · <a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4"><b>Sophos VPN</b></a></p>
@@ -133,6 +125,22 @@ Two Sophos Firewalls (SFOS v22) in separate AWS VPCs, each protecting an Ubuntu 
 - `Sophos Firewall` `IPsec/IKEv2` `NAT` `Web filtering` `Terraform` `CloudFormation` `AWS VPC/EC2` `tcpdump`
 
 ▶️ [Watch the 1-minute walkthrough](https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4)
+
+</details>
+
+<details>
+<summary><b>🗂️ Other projects: ProbePulse, HA multi-site, MPLS L3VPN, Linux infrastructure</b></summary>
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/ProbePulse"><img src="assets/cards/probepulse.svg" width="100%" alt="ProbePulse: container network observability; 36.95 s median alert detection, 351 ms recovery"></a></td>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/Multi-Location-Network-Design-and-Implementation-using-Cisco-Packet-Tracer"><img src="assets/cards/multisite.svg" width="100%" alt="HA multi-site network: 5 sites, 8 routers, 11 switches; OSPF, EIGRP, GRE, HSRP"></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/Advanced-Network-Configuration-Troubleshooting"><img src="assets/cards/mpls.svg" width="100%" alt="Multi-AS BGP and MPLS L3VPN lab: AS 100 core, AS 65001 and 65002 customers"></a></td>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux"><img src="assets/cards/linux.svg" width="100%" alt="Linux network infrastructure: BIND9 DNS, strongSwan IPsec, automated backups"></a></td>
+  </tr>
+</table>
 
 ### [ProbePulse: Container Network Observability & Recovery](https://github.com/Jeevanandh32/ProbePulse)
 
