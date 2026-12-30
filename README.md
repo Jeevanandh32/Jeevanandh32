@@ -30,16 +30,20 @@
     <td width="50%"><a href="https://github.com/Jeevanandh32/EdgeLock"><img src="assets/cards/edgelock.svg" width="100%" alt="EdgeLock: VPN-free zero-trust access with Cloudflare Tunnel and Access; QUIC-block outage cut from 176 s to 25 s by my watchdog; 0 of 14 fault injections failed open"></a></td>
   </tr>
   <tr>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab"><img src="assets/cards/isis.svg" width="100%" alt="Cisco IS-IS ECMP Lab on physical hardware: 3 Cisco 1921 routers and a Catalyst 3560; two equal-cost next hops in CEF, source IP picks the path; VRF-Lite with overlapping customer addresses"></a></td>
     <td width="50%"><a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab"><img src="assets/cards/sophos.svg" width="100%" alt="Sophos site-to-site VPN lab on AWS; 14 of 14 validation tests passed"></a></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/ProbePulse"><img src="assets/cards/probepulse.svg" width="100%" alt="ProbePulse: container network observability; 36.95 s median alert detection, 351 ms recovery"></a></td>
-  </tr>
-  <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/Multi-Location-Network-Design-and-Implementation-using-Cisco-Packet-Tracer"><img src="assets/cards/multisite.svg" width="100%" alt="HA multi-site network: 5 sites, 8 routers, 11 switches; OSPF, EIGRP, GRE, HSRP"></a></td>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/Advanced-Network-Configuration-Troubleshooting"><img src="assets/cards/mpls.svg" width="100%" alt="Multi-AS BGP and MPLS L3VPN lab: AS 100 core, AS 65001 and 65002 customers"></a></td>
   </tr>
   <tr>
+    <td width="50%"><a href="https://github.com/Jeevanandh32/Advanced-Network-Configuration-Troubleshooting"><img src="assets/cards/mpls.svg" width="100%" alt="Multi-AS BGP and MPLS L3VPN lab: AS 100 core, AS 65001 and 65002 customers"></a></td>
     <td width="50%"><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux"><img src="assets/cards/linux.svg" width="100%" alt="Linux network infrastructure: BIND9 DNS, strongSwan IPsec, automated backups"></a></td>
+  </tr>
+  <tr>
     <td width="50%"><a href="https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester"><img src="assets/cards/awss3.svg" width="100%" alt="AWS S3 diagnostic automation with Python and boto3, JSON report"></a></td>
+    <td width="50%"><a href="https://github.com/Jeevanandh32?tab=repositories"><img src="assets/cards/earlier.svg" width="100%" alt="Earlier Python networking projects: RSA key exchange with encrypted chat, multi-threaded TCP client-server"></a></td>
   </tr>
 </table>
 
@@ -124,6 +128,18 @@ An internal app published through **Cloudflare Tunnel** with no VPN and no open 
 <details>
 <summary><b>📂 More project details</b></summary>
 
+### [Cisco IS-IS ECMP Lab on Physical Hardware](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
+
+[![Cisco IS-IS ECMP Lab](assets/cisco-isis-ecmp.png)](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
+
+My home lab: three Cisco 1921 routers and a Catalyst 3560, cabled by hand and configured over a console cable. IS-IS metrics are tuned so a direct link (cost 20) ties with two hops through R2 (10 + 10).
+
+- R1 installed both next hops in CEF with an equal traffic share; with the destination fixed, changing only the source IP moved the CEF lookup to the other path
+- R2 joins both VLANs on one port with 802.1Q subinterfaces, so equal cost isn't equal capacity: the R2 path crosses 100 Mb/s FastEthernet and one shared trunk
+- VRF-Lite on the routers' switch modules reused one /30 for two customers; each VRF reached its peer while the global table got no replies
+- [Troubleshooting log](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/troubleshooting.md) of 11 real faults; failover timing and the measured traffic split are next
+- `Cisco IOS` `IS-IS` `CEF / ECMP` `802.1Q` `Router-on-a-stick` `VRF-Lite` `Catalyst 3560`
+
 ### [Sophos Firewall Site-to-Site VPN Lab on AWS](https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab)
 
 [![Sophos site-to-site VPN demo](assets/sophos-s2s-vpn.png)](https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4)
@@ -197,7 +213,7 @@ Python/boto3 tool for credential validation and S3 bucket, object, multipart-upl
 
 ## 🛠️ Skills
 
-<p align="center"><img src="assets/sections/skill-stack.svg" width="100%" alt="Skill stack: cloud (Transit Gateway, Site-to-Site VPN, PrivateLink, Route 53, EKS, Azure VPN Gateway, Azure DNS, Traffic Manager, AKS, GCP); automation (Python, Ansible, Terraform, NetBox, Netmiko, Jinja2, Bash, REST APIs, Git); routing and switching (OSPF, BGP, ECMP, EVPN-VXLAN, MPLS L3VPN, VLANs, STP, PIM-SSM, IGMPv3, QUIC); security (zero trust, Cloudflare Tunnel and Access, IPsec, NAT, nftables, Sophos, ACLs); platforms (Cisco IOS, NX-OS, Meraki, Junos, Arista EOS, Ubuntu, Docker, containerlab); observability (Prometheus, Grafana, SolarWinds, SNMP, Wireshark, tcpdump, ServiceNow)"></p>
+<p align="center"><img src="assets/sections/skill-stack.svg" width="100%" alt="Skill stack: cloud (Transit Gateway, Site-to-Site VPN, PrivateLink, Route 53, EKS, Azure VPN Gateway, Azure DNS, Traffic Manager, AKS, GCP); automation (Python, Ansible, Terraform, NetBox, Netmiko, Jinja2, Bash, REST APIs, Git); routing and switching (OSPF, IS-IS, BGP, ECMP, EVPN-VXLAN, MPLS L3VPN, VLANs, STP, PIM-SSM, IGMPv3, QUIC); security (zero trust, Cloudflare Tunnel and Access, IPsec, NAT, nftables, Sophos, ACLs); platforms (Cisco IOS, NX-OS, Meraki, Junos, Arista EOS, Ubuntu, Docker, containerlab); observability (Prometheus, Grafana, SolarWinds, SNMP, Wireshark, tcpdump, ServiceNow)"></p>
 
 <details>
 <summary><b>Full skills list</b></summary>
@@ -205,7 +221,7 @@ Python/boto3 tool for credential validation and S3 bucket, object, multipart-upl
 | Area | Tools and technologies |
 |---|---|
 | **Security** | Zero-trust access (Cloudflare Tunnel, Cloudflare Access, identity policies, service tokens), IPsec/IKEv2 site-to-site VPN, Sophos Firewall, nftables, macOS pf, ACLs, Kubernetes NetworkPolicy, fail-open / fail-closed testing |
-| **Networking** | TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, STP/RSTP, OSPF, BGP, ECMP, DHCP, DNS, NAT/PAT, MPLS, EVPN-VXLAN, IPsec/IKEv2 site-to-site VPN, multicast (PIM-SSM, IGMPv3), QUIC / HTTP/2 |
+| **Networking** | TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, router-on-a-stick, STP/RSTP, OSPF, IS-IS, BGP, ECMP and CEF, VRF-Lite, DHCP, DNS, NAT/PAT, MPLS, EVPN-VXLAN, IPsec/IKEv2 site-to-site VPN, multicast (PIM-SSM, IGMPv3), QUIC / HTTP/2 |
 | **Network platforms** | Cisco IOS/IOS XE, Cisco NX-OS, Cisco Meraki Dashboard, Junos OS, Arista EOS, Sophos Firewall (SFOS), Linux nftables firewalls, Cloudflare Zero Trust |
 | **Automation** | Python, Bash, Ansible, Terraform, Netmiko, NetBox, Jinja2, FastAPI, YAML, REST APIs, JSON, Git, Bitbucket |
 | **Systems** | Ubuntu Linux, macOS (launchd, pf), VMware, Docker, Docker Compose, containerlab, Kubernetes (EKS, AKS) |

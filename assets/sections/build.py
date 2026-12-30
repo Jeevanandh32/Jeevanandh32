@@ -78,7 +78,7 @@ def ai():
 def skills():
     layers = [("CLOUD", "#38bdf8", ["Transit Gateway", "S2S VPN", "PrivateLink", "Route 53", "EKS", "Azure VPN GW", "Azure DNS", "Traffic Mgr", "AKS", "GCP"]),
               ("AUTOMATION", "#4ade80", ["Python", "Ansible", "Terraform", "NetBox", "Netmiko", "Jinja2", "Bash", "REST APIs", "Git"]),
-              ("ROUTING & SWITCHING", "#a78bfa", ["OSPF", "BGP", "ECMP", "EVPN-VXLAN", "MPLS L3VPN", "VLANs / 802.1Q", "STP/RSTP", "PIM-SSM", "IGMPv3", "QUIC"]),
+              ("ROUTING & SWITCHING", "#a78bfa", ["OSPF", "IS-IS", "BGP", "ECMP", "EVPN-VXLAN", "MPLS L3VPN", "VLANs / 802.1Q", "STP/RSTP", "PIM-SSM", "IGMPv3", "QUIC"]),
               ("SECURITY & VPN", "#fb923c", ["Zero trust", "Cloudflare Tunnel", "Cloudflare Access", "IPsec / IKEv2", "NAT / PAT", "nftables", "Sophos SFOS", "ACLs", "NetworkPolicy"]),
               ("PLATFORMS", "#f472b6", ["Cisco IOS / IOS XE", "Cisco NX-OS", "Meraki", "Junos OS", "Arista EOS", "Ubuntu", "Docker", "containerlab"]),
               ("OBSERVABILITY", "#facc15", ["Prometheus", "Grafana", "SolarWinds", "SNMP", "Wireshark", "tcpdump", "ServiceNow", "Fault injection"])]
