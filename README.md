@@ -180,6 +180,8 @@ Ubuntu lab examples for primary IPv4 BIND9 DNS zones, strongSwan IPsec/IKEv2, an
 
 Physical Cisco hardware on my desk, cabled by hand and configured over a console cable. Cloud and container labs hide the cables, the console and the hardware's quirks; this is where I work with them.
 
+<p align="center"><a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/walkthrough.md"><img src="assets/homelab-rack.svg" width="100%" alt="Rack view of the home lab: SW1 Catalyst 3560, R1 and R2 Cisco 1921 with HWIC-4ESW, R3 Cisco 1921 and a planned FortiGate 40F, with five cables and one console cable moved between devices"></a></p>
+
 | Device | Hardware | Role |
 |---|---|---|
 | R1 | Cisco 1921 + HWIC-4ESW | IS-IS, VRF-Lite customer trunk |
