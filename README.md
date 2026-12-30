@@ -194,27 +194,26 @@ Ubuntu lab examples for primary IPv4 BIND9 DNS zones, strongSwan IPsec/IKEv2, an
 
 ## 🔌 Home lab
 
-Physical Cisco hardware on my desk, cabled by hand and configured over a console cable. Cloud and container labs hide the cables, the console and the hardware's quirks; this is where I work with them.
+Cloud labs hide the cables, the console and the hardware's quirks. This rack doesn't: every build is cabled by hand, configured over a console cable and proven with the router's own output.
 
 <p align="center"><a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/walkthrough.md"><img src="assets/homelab-rack.svg" width="100%" alt="Rack view of the home lab: SW1 Catalyst 3560, R1 and R2 Cisco 1921 with HWIC-4ESW, R3 Cisco 1921 and a planned FortiGate 40F, with five cables and one console cable moved between devices"></a></p>
 
-| Device | Hardware | Role |
-|---|---|---|
-| R1 | Cisco 1921 + HWIC-4ESW | IS-IS, VRF-Lite customer trunk |
-| R2 | Cisco 1921 + HWIC-4ESW | Router-on-a-stick (802.1Q subinterfaces), VRF-Lite |
-| R3 | Cisco 1921 | IS-IS |
-| SW1 | Catalyst 3560-8PC | VLANs 12 and 23, 802.1Q trunk to R2 |
-| FW | FortiGate 40F | Next: the lab's firewall edge |
+**Build 01 · [IS-IS ECMP and VRF-Lite](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)**: IS-IS on three Cisco 1921s and a Catalyst 3560, tuned so a direct link and a two-hop path through R2 tie at cost 20. Then I checked what the router really does with two equal paths.
 
-**Build 01: [IS-IS ECMP and VRF-Lite](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)**
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>⚖️ Equal cost by design</b><br>Direct link raised from 10 to 20 to tie with 10 + 10 via R2. Both next hops landed in CEF.</td>
+    <td width="33%" valign="top"><b>🔀 Per-flow hashing</b><br>Same destination, different source IP: CEF chose a different path. Each flow stays on one.</td>
+    <td width="33%" valign="top"><b>🏷️ Router-on-a-stick</b><br>Two VLANs on one R2 port. Equal cost, unequal capacity: 100 Mb/s against 1 Gb/s direct.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><b>🧱 VRF-Lite</b><br>One /30 reused by two customers. Each VRF reached its peer; the global table could not.</td>
+    <td width="33%" valign="top"><b>🛠️ 11 faults logged</b><br>Each with cause and fix, from an HWIC VLAN quirk to an ARP warm-up that looked like loss.</td>
+    <td width="33%" valign="top"><b>⏭️ Next on the rack</b><br>Failover timing, the real traffic split, customer isolation, SSH-only management, FortiGate.</td>
+  </tr>
+</table>
 
-- Tuned IS-IS metrics so a direct link (cost 20) ties with two hops through R2 (10 + 10); R1 installed both next hops in CEF with an equal traffic share
-- With the destination fixed, changing only the source IP moved the CEF lookup to the other path: per-flow hashing in action
-- Equal cost isn't equal capacity: the R2 path crosses 100 Mb/s FastEthernet and one shared trunk, while the direct link is Gigabit
-- VRF-Lite on the routers' switch modules reused one /30 for two customers; each VRF reached its peer while the global table got no replies
-- [Troubleshooting log](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/troubleshooting.md) of 11 real faults, from an HWIC VLAN allowed-list rule to an ARP warm-up that looked like packet loss
-
-**Next on the rack:** failover timing under timestamped probes, the measured traffic split, customer isolation during an outage, a management VLAN with SSH-only access, then the FortiGate.
+<p align="center">📖 <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/walkthrough.md"><b>Full walkthrough</b></a> &nbsp;·&nbsp; <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab"><b>Configs and console evidence</b></a> &nbsp;·&nbsp; <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/troubleshooting.md"><b>Troubleshooting log</b></a></p>
 
 ## 🧠 AI skills (used in my projects)
 
