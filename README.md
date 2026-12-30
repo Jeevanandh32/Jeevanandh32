@@ -188,8 +188,6 @@ Physical Cisco hardware on my desk, cabled by hand and configured over a console
 
 **Build 01: [IS-IS ECMP and VRF-Lite](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)**
 
-[![Cisco IS-IS ECMP Lab](assets/cisco-isis-ecmp.png)](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
-
 - Tuned IS-IS metrics so a direct link (cost 20) ties with two hops through R2 (10 + 10); R1 installed both next hops in CEF with an equal traffic share
 - With the destination fixed, changing only the source IP moved the CEF lookup to the other path: per-flow hashing in action
 - Equal cost isn't equal capacity: the R2 path crosses 100 Mb/s FastEthernet and one shared trunk, while the direct link is Gigabit
