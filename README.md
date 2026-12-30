@@ -41,10 +41,6 @@
     <td width="50%"><a href="https://github.com/Jeevanandh32/Advanced-Network-Configuration-Troubleshooting"><img src="assets/cards/mpls.svg" width="100%" alt="Multi-AS BGP and MPLS L3VPN lab: AS 100 core, AS 65001 and 65002 customers"></a></td>
     <td width="50%"><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux"><img src="assets/cards/linux.svg" width="100%" alt="Linux network infrastructure: BIND9 DNS, strongSwan IPsec, automated backups"></a></td>
   </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester"><img src="assets/cards/awss3.svg" width="100%" alt="AWS S3 diagnostic automation with Python and boto3, JSON report"></a></td>
-    <td width="50%"><a href="https://github.com/Jeevanandh32?tab=repositories"><img src="assets/cards/earlier.svg" width="100%" alt="Earlier Python networking projects: RSA key exchange with encrypted chat, multi-threaded TCP client-server"></a></td>
-  </tr>
 </table>
 
 <p align="center">▶ Demos: <a href="https://jeevanandh32.github.io/#edgelock"><b>EdgeLock</b></a> · <a href="https://jeevanandh32.github.io/cloudbridge-demo.html"><b>CloudBridge</b></a> · <a href="https://github.com/Jeevanandh32/FabricPilot/blob/main/docs/fabricpilot-short.mp4"><b>FabricPilot</b></a> · <a href="https://jeevanandh32.github.io/tradehunt-demo.html"><b>TradeHunt</b></a> · <a href="https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4"><b>Sophos VPN</b></a></p>
@@ -182,13 +178,6 @@ A provider core (AS 100) carrying customer VRFs between customer sites in AS 650
 Ubuntu lab examples for primary IPv4 BIND9 DNS zones, strongSwan IPsec/IKEv2, and archive/SCP backup automation. The repository includes configuration, diagnostic samples, and the limits of its current reproducibility.
 `Ubuntu` `BIND9` `strongSwan` `IPsec/IKEv2` `Bash` `cron` `SCP`
 
-### [AWS S3 Storage Diagnostic Automation](https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester)
-
-[![AWS S3 Storage Diagnostic Automation](assets/aws-s3-diagnostic.png)](https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester)
-
-Python/boto3 tool for credential validation and S3 bucket, object, multipart-upload, and versioning checks, with JSON reporting and separate SDK error-handling examples. Cleanup failures are reported; no measured diagnostic-time improvement is claimed.
-`Python` `boto3` `AWS S3` `IAM` `JSON`
-
 <details>
 <summary>Earlier projects</summary>
 
@@ -227,7 +216,7 @@ Python/boto3 tool for credential validation and S3 bucket, object, multipart-upl
 | **Systems** | Ubuntu Linux, macOS (launchd, pf), VMware, Docker, Docker Compose, containerlab, Kubernetes (EKS, AKS) |
 | **Monitoring & troubleshooting** | SolarWinds Orion, SNMP, Prometheus, Grafana, ServiceNow, Wireshark, tcpdump, synthetic probes, fault injection |
 | **AI-assisted engineering** | AI coding agents, AI-assisted debugging and testing, human-in-the-loop automation |
-| **Cloud** | AWS (VPC, Transit Gateway, Site-to-Site VPN, PrivateLink, EKS, Route 53, S3, IAM, EC2, CloudFormation, boto3), Azure (VNet peering, VPN Gateway, Private Endpoint, Azure DNS, Traffic Manager, AKS, Monitor), Google Cloud (Compute Engine, Cloud Storage), Cloudflare (DNS, Tunnel, Access) |
+| **Cloud** | AWS (VPC, Transit Gateway, Site-to-Site VPN, PrivateLink, EKS, Route 53, IAM, EC2, CloudFormation), Azure (VNet peering, VPN Gateway, Private Endpoint, Azure DNS, Traffic Manager, AKS, Monitor), Google Cloud (Compute Engine, Cloud Storage), Cloudflare (DNS, Tunnel, Access) |
 
 </details>
 
