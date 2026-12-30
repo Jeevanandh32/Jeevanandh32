@@ -124,18 +124,6 @@ Six injected incidents, a silent-feed alert in 6.1–7.0 s, and a diagnostic too
 
 ▶️ [Watch the 2-minute demo](https://jeevanandh32.github.io/tradehunt-demo.html)
 
-### [Cisco IS-IS ECMP Lab on Physical Hardware](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
-
-[![Cisco IS-IS ECMP Lab](assets/cisco-isis-ecmp.png)](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
-
-My home lab: three Cisco 1921 routers and a Catalyst 3560, cabled by hand and configured over a console cable. IS-IS metrics are tuned so a direct link (cost 20) ties with two hops through R2 (10 + 10).
-
-- R1 installed both next hops in CEF with an equal traffic share; with the destination fixed, changing only the source IP moved the CEF lookup to the other path
-- R2 joins both VLANs on one port with 802.1Q subinterfaces, so equal cost isn't equal capacity: the R2 path crosses 100 Mb/s FastEthernet and one shared trunk
-- VRF-Lite on the routers' switch modules reused one /30 for two customers; each VRF reached its peer while the global table got no replies
-- [Troubleshooting log](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/troubleshooting.md) of 11 real faults; failover timing and the measured traffic split are next
-- `Cisco IOS` `IS-IS` `CEF / ECMP` `802.1Q` `Router-on-a-stick` `VRF-Lite` `Catalyst 3560`
-
 ### [Sophos Firewall Site-to-Site VPN Lab on AWS](https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab)
 
 [![Sophos site-to-site VPN demo](assets/sophos-s2s-vpn.png)](https://github.com/Jeevanandh32/sophos-firewall-site-to-site-vpn-lab/blob/main/docs/sophos-s2s-vpn-demo.mp4)
@@ -187,6 +175,30 @@ Ubuntu lab examples for primary IPv4 BIND9 DNS zones, strongSwan IPsec/IKEv2, an
 </details>
 
 </details>
+
+## 🔌 Home lab
+
+Physical Cisco hardware on my desk, cabled by hand and configured over a console cable. Cloud and container labs hide the cables, the console and the hardware's quirks; this is where I work with them.
+
+| Device | Hardware | Role |
+|---|---|---|
+| R1 | Cisco 1921 + HWIC-4ESW | IS-IS, VRF-Lite customer trunk |
+| R2 | Cisco 1921 + HWIC-4ESW | Router-on-a-stick (802.1Q subinterfaces), VRF-Lite |
+| R3 | Cisco 1921 | IS-IS |
+| SW1 | Catalyst 3560-8PC | VLANs 12 and 23, 802.1Q trunk to R2 |
+| FW | FortiGate 40F | Next: the lab's firewall edge |
+
+**Build 01: [IS-IS ECMP and VRF-Lite](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)**
+
+[![Cisco IS-IS ECMP Lab](assets/cisco-isis-ecmp.png)](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab)
+
+- Tuned IS-IS metrics so a direct link (cost 20) ties with two hops through R2 (10 + 10); R1 installed both next hops in CEF with an equal traffic share
+- With the destination fixed, changing only the source IP moved the CEF lookup to the other path: per-flow hashing in action
+- Equal cost isn't equal capacity: the R2 path crosses 100 Mb/s FastEthernet and one shared trunk, while the direct link is Gigabit
+- VRF-Lite on the routers' switch modules reused one /30 for two customers; each VRF reached its peer while the global table got no replies
+- [Troubleshooting log](https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/troubleshooting.md) of 11 real faults, from an HWIC VLAN allowed-list rule to an ARP warm-up that looked like packet loss
+
+**Next on the rack:** failover timing under timestamped probes, the measured traffic split, customer isolation during an outage, a management VLAN with SSH-only access, then the FortiGate.
 
 ## 🧠 AI skills (used in my projects)
 
